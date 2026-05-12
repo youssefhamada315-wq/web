@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <p class="greeting">Good day 👋</p>
+        <p class="month" id="currentMonth">May 2026</p>
+      </div>
+      <h1 class="header-title">My <em>Expenses</em></h1>
+    </header>
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+      <div class="balance-card-bg"></div>
+      <div class="balance-info">
+        <span class="balance-label">Total Balance</span>
+        <span class="balance-amount" id="balance">$0.00</span>
+      </div>
+      <div class="balance-stats">
+        <div class="stat income">
+          <span class="stat-icon">↑</span>
+          <div>
+            <span class="stat-label">Income</span>
+            <span class="stat-value" id="totalIncome">$0.00</span>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat expense">
+          <span class="stat-icon">↓</span>
+          <div>
+            <span class="stat-label">Expense</span>
+            <span class="stat-value" id="totalExpense">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Transaction -->
+    <div class="form-card">
+      <h2 class="form-title">Add Transaction</h2>
+      <div class="type-toggle">
+        <button class="type-btn active" id="btnExpense" onclick="setType('expense')">Expense</button>
+        <button class="type-btn" id="btnIncome" onclick="setType('income')">Income</button>
+      </div>
+      <div class="form-fields">
+        <div class="field">
+          <label>Description</label>
+          <input type="text" id="desc" placeholder="e.g. Coffee, Rent, Salary…"/>
+        </div>
+        <div class="field">
+          <label>Amount ($)</label>
+          <input type="number" id="amount" placeholder="0.00" min="0" step="0.01"/>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="category">
+            <option value="🍔 Food">🍔 Food</option>
+            <option value="🚗 Transport">🚗 Transport</option>
+            <option value="🛍️ Shopping">🛍️ Shopping</option>
+            <option value="💊 Health">💊 Health</option>
+            <option value="🎮 Entertainment">🎮 Entertainment</option>
+            <option value="💼 Work">💼 Work</option>
+            <option value="📦 Other">📦 Other</option>
+          </select>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addTransaction()">
+        <span>Add Transaction</span>
+        <span class="add-btn-icon">+</span>
+      </button>
+    </div>
+
+    <!-- Transaction List -->
+    <div class="transactions-section">
+      <div class="transactions-header">
+        <h2 class="section-title">Transactions</h2>
+        <button class="clear-btn" onclick="clearAll()">Clear All</button>
+      </div>
+      <ul class="transactions-list" id="transactionsList">
+        <li class="empty-state" id="emptyState">
+          <span class="empty-icon">🪶</span>
+          <p>No transactions yet.<br/>Add one above!</p>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
